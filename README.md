@@ -16,7 +16,9 @@ Scan the QR code with WeChat to join the **dramacanva交流群** discussion grou
 
 <img src="docs/assets/wechat-group.png" width="360" alt="WeChat QR code for the dramacanva discussion group" />
 
-![DramaCanvas — From story to screen](docs/assets/cover.png)
+![DramaCanvas hosted product — English home page](docs/assets/screenshots/en/home.png)
+
+*English screenshot of the [hosted product](https://dramacanva.com/). The local frontend preview uses demo data; the pictured account, credits and connected services are not included.*
 
 DramaCanvas brings story planning, an infinite canvas and reusable creative skills into one workspace. This repository shares selected frontend pages and components from the product: a starting point for studying the interface, building your own creative tools, or connecting your own backend.
 
@@ -27,6 +29,28 @@ DramaCanvas brings story planning, an infinite canvas and reusable creative skil
 On [dramacanva.com](https://dramacanva.com/), you can develop a story into a short-drama project, plan characters and storyboard shots, generate images and video clips with AI models, and organize your material on an infinite canvas. Creative skills and video templates help you reuse workflows for short dramas, short films, music videos and other visual stories. Available generation options depend on the model and your account.
 
 **[Open the online workspace →](https://dramacanva.com/)**
+
+## Product screenshots
+
+These screenshots show the hosted product for visual reference. The example media and projects shown are not included in the repository; generation and cloud storage require your own backend.
+
+### Infinite canvas
+
+Organize media and connected nodes in a visual workspace.
+
+![English infinite canvas with connected media nodes](docs/assets/screenshots/en/canvas.png)
+
+### 3D director workspace
+
+Preview scene composition, camera framing and a shot timeline.
+
+![English 3D director workspace with scene and timeline](docs/assets/screenshots/en/director.png)
+
+### Asset library
+
+Browse and organize reusable creative assets.
+
+![English asset library](docs/assets/screenshots/en/assets.png)
 
 ## Explore the workspace
 

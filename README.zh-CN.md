@@ -16,7 +16,9 @@
 
 <img src="docs/assets/wechat-group.png" width="360" alt="dramacanva 微信交流群二维码" />
 
-![DramaCanvas — 从故事到银幕](docs/assets/cover.png)
+![DramaCanvas 线上产品 — 中文首页](docs/assets/screenshots/zh-CN/home.png)
+
+*上图为[线上产品](https://dramacanva.com/)的中文实机截图。本地开源前端使用演示数据，不包含图中的账号、积分和已接入服务。*
 
 DramaCanvas 将故事创作、无限画布和可复用的创作技能放进同一个工作台。本仓库公开部分页面和组件，方便你了解实现、开发自己的创作工具，或接入自己的后端。
 
@@ -27,6 +29,28 @@ DramaCanvas 将故事创作、无限画布和可复用的创作技能放进同�
 在 [dramacanva.com](https://dramacanva.com/) 上，你可以从故事或剧本开始创建短剧项目，规划角色和分镜，调用 AI 模型生成图片与视频片段，并在无限画布中整理创作素材。技能库和视频模板帮助你复用创作流程，用于短剧、短片、音乐视频等视觉叙事。可用的生成选项取决于所选模型与账号。
 
 **[进入在线创作工作台 →](https://dramacanva.com/)**
+
+## 产品实机截图
+
+以下截图展示线上产品，供界面与工作流参考。截图中的示例素材、项目不随仓库发布；真实生成与云端存储需要接入自己的后端。
+
+### 画布项目管理
+
+浏览画布项目，通过缩略图查看不同创作工作区。
+
+![中文画布项目列表与工作区缩略图](docs/assets/screenshots/zh-CN/canvas.png)
+
+### 3D 预导演台
+
+预览场景构图、相机取景与镜头时间线。
+
+![中文 3D 预导演台的场景编辑与时间线](docs/assets/screenshots/zh-CN/director.png)
+
+### 素材库
+
+集中浏览和整理可复用的创作素材。
+
+![中文素材库](docs/assets/screenshots/zh-CN/assets.png)
 
 ## 包含哪些内容
 
