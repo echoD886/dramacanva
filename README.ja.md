@@ -10,6 +10,12 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · 日本語
 
+## コミュニティ
+
+WeChat で QR コードを読み取り、**dramacanva交流群** にご参加ください。この QR コードの有効期限は **2026 年 12 月 7 日**です。
+
+<img src="docs/assets/wechat-group.png" width="360" alt="dramacanva WeChat 交流グループの QR コード" />
+
 ![DramaCanvas — 物語を映像へ](docs/assets/cover.png)
 
 DramaCanvas は、物語の企画、無限キャンバス、再利用できる制作スキルを一つのワークスペースにまとめたツールです。このリポジトリでは、製品の一部のページとコンポーネントを公開しています。実装の学習、独自の制作ツールの開発、自分のバックエンドとの連携に活用できます。
@@ -101,12 +107,6 @@ bun run audit:public
 ページは `src/pages/`、共通コンポーネントは `src/components/`、公開コンテンツは `src/content/`、翻訳は `src/i18n/` にあります。`src/services/api/` に API の型とクライアント、`src/demo/` に隔離されたデモデータを配置しています。`public/` はロゴと代替画像、`docs/` は連携と SEO の説明です。
 
 技術スタック：React、TypeScript、Vite、Ant Design、Tailwind CSS、Zustand。
-
-## コミュニティ
-
-WeChat で QR コードを読み取り、**dramacanva交流群** にご参加ください。この QR コードの有効期限は **2026 年 12 月 7 日**です。
-
-<img src="docs/assets/wechat-group.png" width="360" alt="dramacanva WeChat 交流グループの QR コード" />
 
 ## 貢献とライセンス
 

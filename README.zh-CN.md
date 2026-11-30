@@ -10,6 +10,12 @@
 
 [English](README.md) · 简体中文 · [Français](README.fr.md) · [日本語](README.ja.md)
 
+## 交流社区
+
+欢迎使用微信扫描二维码，加入 **dramacanva交流群**。本二维码有效期至 **2026 年 12 月 7 日**。
+
+<img src="docs/assets/wechat-group.png" width="360" alt="dramacanva 微信交流群二维码" />
+
 ![DramaCanvas — 从故事到银幕](docs/assets/cover.png)
 
 DramaCanvas 将故事创作、无限画布和可复用的创作技能放进同一个工作台。本仓库公开部分页面和组件，方便你了解实现、开发自己的创作工具，或接入自己的后端。
@@ -101,12 +107,6 @@ bun run audit:public
 页面位于 `src/pages/`，共享组件位于 `src/components/`，公开内容和翻译分别位于 `src/content/`、`src/i18n/`。`src/services/api/` 保存前端接口类型与客户端，`src/demo/` 提供隔离的演示数据；`public/` 包含 Logo 和占位图，`docs/` 包含接入与 SEO 说明。
 
 技术栈：React、TypeScript、Vite、Ant Design、Tailwind CSS、Zustand。
-
-## 交流社区
-
-欢迎使用微信扫描二维码，加入 **dramacanva交流群**。本二维码有效期至 **2026 年 12 月 7 日**。
-
-<img src="docs/assets/wechat-group.png" width="360" alt="dramacanva 微信交流群二维码" />
 
 ## 参与贡献
 

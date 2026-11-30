@@ -10,6 +10,12 @@ This open-source project acknowledges the [LINUX DO community](https://linux.do/
 
 English · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [日本語](README.ja.md)
 
+## Community
+
+Scan the QR code with WeChat to join the **dramacanva交流群** discussion group. This QR code is valid until December 7, 2026.
+
+<img src="docs/assets/wechat-group.png" width="360" alt="WeChat QR code for the dramacanva discussion group" />
+
 ![DramaCanvas — From story to screen](docs/assets/cover.png)
 
 DramaCanvas brings story planning, an infinite canvas and reusable creative skills into one workspace. This repository shares selected frontend pages and components from the product: a starting point for studying the interface, building your own creative tools, or connecting your own backend.
@@ -110,12 +116,6 @@ docs/             Integration, SEO and release notes
 ```
 
 Built with React, TypeScript, Vite, Ant Design, Tailwind CSS and Zustand.
-
-## Community
-
-Scan the QR code with WeChat to join the **dramacanva交流群** discussion group. This QR code is valid until December 7, 2026.
-
-<img src="docs/assets/wechat-group.png" width="360" alt="WeChat QR code for the dramacanva discussion group" />
 
 ## Contributing
 

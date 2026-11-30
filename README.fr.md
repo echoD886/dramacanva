@@ -10,6 +10,12 @@ Ce projet open source reconnaît la [communauté LINUX DO](https://linux.do/).
 
 [English](README.md) · [简体中文](README.zh-CN.md) · Français · [日本語](README.ja.md)
 
+## Communauté
+
+Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**. Ce code est valable jusqu’au 7 décembre 2026.
+
+<img src="docs/assets/wechat-group.png" width="360" alt="Code QR WeChat du groupe de discussion dramacanva" />
+
 ![DramaCanvas — Du récit à l’écran](docs/assets/cover.png)
 
 DramaCanvas réunit la préparation d’histoires, un canevas infini et des compétences créatives réutilisables dans un même espace de travail. Ce dépôt partage une sélection de pages et de composants du produit pour étudier leur fonctionnement, créer vos propres outils ou connecter votre backend.
@@ -101,12 +107,6 @@ Non. Il utilise des exemples fictifs et des réponses de démonstration isolées
 Les pages se trouvent dans `src/pages/`, les composants partagés dans `src/components/`, le contenu public dans `src/content/` et les traductions dans `src/i18n/`. `src/services/api/` contient les contrats et clients API ; `src/demo/` fournit les données isolées. `public/` contient le logo et l’image de remplacement, et `docs/` les guides d’intégration et de référencement.
 
 Technologies : React, TypeScript, Vite, Ant Design, Tailwind CSS et Zustand.
-
-## Communauté
-
-Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**. Ce code est valable jusqu’au 7 décembre 2026.
-
-<img src="docs/assets/wechat-group.png" width="360" alt="Code QR WeChat du groupe de discussion dramacanva" />
 
 ## Contributions et licence
 
