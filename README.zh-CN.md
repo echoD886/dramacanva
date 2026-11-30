@@ -4,6 +4,8 @@
 
 **面向 AI 影视、短剧与视觉叙事的开源前端。**
 
+本开源项目认可 [LINUX DO 社区](https://linux.do/)。
+
 [在线体验](https://dramacanva.com/) · [接口说明](docs/api.md) · [公开范围](docs/scope.md)
 
 [English](README.md) · 简体中文 · [Français](README.fr.md) · [日本語](README.ja.md)

@@ -4,6 +4,8 @@
 
 **AI 映像制作、ショートドラマ、ビジュアルストーリーテリングのためのオープンソース・フロントエンド。**
 
+本オープンソースプロジェクトは [LINUX DO コミュニティ](https://linux.do/)への賛同を表明します。
+
 [オンラインで試す](https://dramacanva.com/) · [API 連携](docs/api.md) · [公開範囲](docs/scope.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · 日本語

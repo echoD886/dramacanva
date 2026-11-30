@@ -4,6 +4,8 @@
 
 **An open-source frontend for AI filmmaking, short dramas and visual storytelling.**
 
+This open-source project acknowledges the [LINUX DO community](https://linux.do/).
+
 [Try DramaCanvas](https://dramacanva.com/) · [Quick start](#quick-start) · [API integration](docs/api.md) · [Release scope](docs/scope.md)
 
 English · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [日本語](README.ja.md)

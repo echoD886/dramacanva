@@ -4,6 +4,8 @@
 
 **Une interface open source pour la création de films avec l’IA, les séries courtes et la narration visuelle.**
 
+Ce projet open source reconnaît la [communauté LINUX DO](https://linux.do/).
+
 [Essayer DramaCanvas](https://dramacanva.com/) · [Intégration API](docs/api.md) · [Périmètre du dépôt](docs/scope.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · Français · [日本語](README.ja.md)
