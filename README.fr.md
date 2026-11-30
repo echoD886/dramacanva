@@ -102,6 +102,12 @@ Les pages se trouvent dans `src/pages/`, les composants partagés dans `src/comp
 
 Technologies : React, TypeScript, Vite, Ant Design, Tailwind CSS et Zustand.
 
+## Communauté
+
+Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**. Ce code est valable jusqu’au 7 décembre 2026.
+
+<img src="docs/assets/wechat-group.png" width="360" alt="Code QR WeChat du groupe de discussion dramacanva" />
+
 ## Contributions et licence
 
 Les corrections, traductions et améliorations de documentation sont les bienvenues. Indiquez la page, les étapes de reproduction et le résultat attendu. Utilisez des exemples fictifs ; ne publiez ni données de compte, ni prompts privés, ni clés, ni médias personnels. Voir [CONTRIBUTING.md](CONTRIBUTING.md).

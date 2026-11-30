@@ -102,6 +102,12 @@ bun run audit:public
 
 技術スタック：React、TypeScript、Vite、Ant Design、Tailwind CSS、Zustand。
 
+## コミュニティ
+
+WeChat で QR コードを読み取り、**dramacanva交流群** にご参加ください。この QR コードの有効期限は **2026 年 12 月 7 日**です。
+
+<img src="docs/assets/wechat-group.png" width="360" alt="dramacanva WeChat 交流グループの QR コード" />
+
 ## 貢献とライセンス
 
 不具合報告、文書の改善、翻訳の修正を歓迎します。対象のページ、再現手順、期待する動作を記載してください。例には架空のデータを使い、アカウント情報、非公開のプロンプト、キー、個人の素材は投稿しないでください。[貢献ガイド](CONTRIBUTING.md)も参照してください。

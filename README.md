@@ -111,6 +111,12 @@ docs/             Integration, SEO and release notes
 
 Built with React, TypeScript, Vite, Ant Design, Tailwind CSS and Zustand.
 
+## Community
+
+Scan the QR code with WeChat to join the **dramacanva交流群** discussion group. This QR code is valid until December 7, 2026.
+
+<img src="docs/assets/wechat-group.png" width="360" alt="WeChat QR code for the dramacanva discussion group" />
+
 ## Contributing
 
 Bug reports, clearer documentation and translation improvements are welcome. Include the route, steps to reproduce and expected behavior. Use fictional examples in issues and pull requests; do not attach account exports, private prompts, API keys or personal media. See [CONTRIBUTING.md](CONTRIBUTING.md).

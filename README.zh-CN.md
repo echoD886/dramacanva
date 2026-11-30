@@ -102,6 +102,12 @@ bun run audit:public
 
 技术栈：React、TypeScript、Vite、Ant Design、Tailwind CSS、Zustand。
 
+## 交流社区
+
+欢迎使用微信扫描二维码，加入 **dramacanva交流群**。本二维码有效期至 **2026 年 12 月 7 日**。
+
+<img src="docs/assets/wechat-group.png" width="360" alt="dramacanva 微信交流群二维码" />
+
 ## 参与贡献
 
 欢迎报告问题、改进文档和完善翻译。请说明页面路径、复现步骤和预期行为，并使用虚构案例。不要在 Issue 或 PR 中上传账号导出、私人提示词、密钥或个人素材。详见 [贡献说明](CONTRIBUTING.md)。
