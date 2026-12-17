@@ -1,14 +1,14 @@
 # What this release contains
 
-This is an independent frontend snapshot with its own repository history. It is not a mirror of the private development repository.
+The frontend preview and the [standalone director backend](../backend/README.md) run independently. The backend includes static 3D rendering, model-assisted storyboards, an agent tool runner, a local HTTP API and an MCP server.
 
-Included: selected home, short-drama, canvas, skill, video-template, asset-library, toolbox, pricing, model and blog interfaces; their shared components and styles; public skill descriptions; selected published articles; frontend API types; a local demo transport.
+Frontend preview: selected home, short-drama, canvas, skill, video-template, asset-library, toolbox, pricing, model and blog interfaces; their shared components and styles; public skill descriptions; selected published articles; frontend API types; a local demo transport.
 
-Excluded: Product Studio and About pages, admin pages and admin API actions, backend source, provider credentials, production environment files, database dumps, account records, original media libraries, real showcase project exports, operational scripts, private issues, pull requests and prior commit history.
+Excluded: Product Studio and About pages, admin pages and admin API actions, hosted service source, provider credentials, production environment files, database dumps, account records, original media libraries, real showcase project exports, operational scripts, private issues, pull requests and prior commit history.
 
 The logo was supplied for this release. The English and Chinese READMEs use owner-supplied screenshots of the hosted product for visual reference; their pictured account state, media, projects and connected services are not included as runtime data. The French and Japanese READMEs retain the generated cover. Runtime artwork is represented by a local placeholder. Example showcase records are fictional, and empty library responses contain no user data.
 
-## Runtime boundary
+## Frontend runtime boundary
 
 - The shared Axios client uses the local adapter in `src/demo/transport.ts` and does not use a configurable production API URL.
 - Direct browser fetches are restricted to local resources; `/api/` requests receive demo responses or an explicit unsupported-operation error.

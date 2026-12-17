@@ -13,6 +13,16 @@ function walk(dir) {
 }
 const files = walk(root);
 const prohibited = /(^|\/)(backend|ops|deploy|ecommerce|product-studio|admin)(\/|$)|about-page\.|\.(sqlite|db|pem|key)$|(^|\/)\.env(?:\.|$)/;
+// Only these standalone director files may cross the backend boundary.
+const directorFiles = new Set([
+    'backend/.gitignore', 'backend/package.json', 'backend/package-lock.json',
+    'backend/README.md', 'backend/README.zh-CN.md',
+    'backend/examples/plan.json', 'backend/examples/scene.json',
+    'backend/examples/script.txt', 'backend/examples/platform.png',
+    'backend/src/agent.js', 'backend/src/director.js', 'backend/src/mcp.js',
+    'backend/src/render.js', 'backend/src/server.js', 'backend/src/storyboard.js',
+    'backend/src/tools.js', 'backend/test/director.test.js',
+]);
 const secretPatterns = [
     /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
     /\b(?:ghp|gho|ghs)_[A-Za-z0-9]{30,}\b/,
@@ -25,7 +35,7 @@ const secretPatterns = [
 const problems = [];
 for (const file of files) {
     const rel = path.relative(root, file);
-    if (prohibited.test(rel)) problems.push(`${rel}: excluded path`);
+    if (prohibited.test(rel) && !directorFiles.has(rel)) problems.push(`${rel}: excluded path`);
     if (/\.(png|jpg|webp|avif|ico)$/.test(rel)) continue;
     const s = fs.readFileSync(file, 'utf8');
     if (secretPatterns.some(pattern => pattern.test(s))) problems.push(`${rel}: possible sensitive value`);

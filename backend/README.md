@@ -1,0 +1,79 @@
+# DramaCanvas Director
+
+[简体中文](README.zh-CN.md) · [Example scene](examples/scene.json) · [Agent plan](examples/plan.json)
+
+Frame a shot in 3D, turn a script into a shot list, or let an MCP client call the same tools. The local renderer needs Node.js 22.12+ and runs on the CPU. No browser, model key or account is needed for the example.
+
+![Two travelers on a station platform, rendered from the example scene](examples/platform.png)
+
+## Render a frame
+
+From the repository root, run
+
+```sh
+cd backend
+npm ci
+node src/agent.js scene_preview examples/scene.json > preview.png
+```
+
+Open `preview.png`. Change the camera's vertical `fov` from 32 to 22 in a copy of the scene and render it again for a tighter shot. The output is a single 960 × 540 PNG.
+
+A scene contains a title, a camera and up to 48 objects. Camera `position` and `target` use XYZ coordinates with Y up. Each object has a unique `id`, a `kind` (actor, bench, table, box or sphere), a base-center `position` and a hex `color`. Optional `yaw` is in degrees and `size` scales each axis. The camera stays fixed for each render.
+
+## Generate a storyboard
+
+Configure a Chat Completions endpoint with JSON object support. The script is sent to the provider you configure. Its usage fees may apply. Set `DIRECTOR_API_KEY` in your environment if the provider requires authentication.
+
+```sh
+export DIRECTOR_BASE_URL="http://127.0.0.1:1234/v1"
+export DIRECTOR_MODEL="your-model-id"
+node src/agent.js storyboard_generate examples/script.txt 4 > shots.json
+node src/agent.js storyboard_read shots.json
+```
+
+The URL above assumes a model server already running on port 1234. Replace both values with your own. The result contains a title and 1–24 shots with a description, framing, duration in seconds and dialogue. Reading the list calculates total duration locally. You choose the 3D objects and camera separately.
+
+## Run tools with an agent
+
+```sh
+node src/agent.js plan examples/plan.json > preview.png
+```
+
+The runner executes up to 16 explicit tool calls in order. The example creates a scene, adds a character and renders the result. A scene edit or preview takes the preceding scene when its input omits `scene`. An empty `storyboard_read` input reads the previous shot list. Only the final result is written to stdout.
+
+For natural-language control, register this stdio server with your MCP client. Replace the path with the absolute path to this checkout. The client chooses which tools to call. Pass the model environment variables to the server only if it should generate storyboards.
+
+```json
+{
+  "mcpServers": {
+    "dramacanva": {
+      "command": "node",
+      "args": ["/absolute/path/to/dramacanva/backend/src/mcp.js"]
+    }
+  }
+}
+```
+
+Try asking the client to create a scene with a bench at the origin, a camera at [0, 1.5, 4] facing [0, 1, 0] with a 35° field of view, and show the preview.
+
+## Local HTTP API
+
+Run `npm start` inside `backend/`. The service listens on 127.0.0.1, defaults to port 4317 and keeps no project state. It accepts local JSON clients without a browser Origin header. Keep it on loopback. The frontend preview uses its own sample data.
+
+```sh
+curl -fsS http://127.0.0.1:4317/health
+curl -fsS -H 'Content-Type: application/json' --data-binary @examples/plan.json http://127.0.0.1:4317/v1/plan -o preview.png
+```
+
+| POST route | JSON body | Result |
+| --- | --- | --- |
+| `/v1/scene_create` | [Scene](examples/scene.json) | Validated scene |
+| `/v1/scene_edit` | Scene under `scene`, optional `camera`, `put` (complete objects by ID) and `remove` (IDs) | Revised scene |
+| `/v1/scene_preview` | Scene under `scene` | PNG |
+| `/v1/storyboard_generate` | `{"script":"A phone rings.","count":1}` | Shot list |
+| `/v1/storyboard_read` | Shot list | Shot list with total duration |
+| `/v1/plan` | [Tool calls](examples/plan.json) | Final tool result |
+
+Run `npm test` to check scene editing, rendering, tool execution, HTTP and MCP. The provider test uses a local fixture.
+
+[MIT license](../LICENSE)

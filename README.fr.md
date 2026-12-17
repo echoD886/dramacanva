@@ -2,11 +2,11 @@
 
 # DramaCanvas
 
-**Une interface open source pour la création de films avec l’IA, les séries courtes et la narration visuelle.**
+**Des outils open source pour créer des storyboards avec l’IA et prévisualiser des plans en 3D.**
 
 Ce projet open source reconnaît la [communauté LINUX DO](https://linux.do/).
 
-[Essayer DramaCanvas](https://dramacanva.com/) · [Démarrage rapide](#démarrage-rapide) · [Guide API](docs/api.md)
+[Backend de réalisation](backend/README.md) · [Essayer DramaCanvas](https://dramacanva.com/) · [Démarrage rapide](#démarrage-rapide) · [Guide API](docs/api.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · Français · [日本語](README.ja.md)
 
@@ -20,7 +20,7 @@ Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**.
 
 DramaCanvas réunit la préparation d’histoires, les storyboards, un canevas infini et des compétences créatives pour les films et les séries courtes avec l’IA.
 
-Ce dépôt contient le frontend. Vous pouvez le lancer avec des données d’exemple, explorer les interfaces et adapter le code. La génération IA, les comptes, la facturation et le stockage cloud nécessitent un backend. Le produit connecté est disponible sur [dramacanva.com](https://dramacanva.com/).
+Le [backend de réalisation](backend/README.md) fonctionne de façon autonome avec Node.js. Il rend une image fixe à partir d’une scène 3D, découpe un scénario en plans avec votre modèle et propose cinq outils via MCP. Le frontend utilise des données d’exemple. Les comptes, la facturation et le stockage cloud sont disponibles sur [dramacanva.com](https://dramacanva.com/).
 
 ## Fonctionnalités
 
@@ -60,6 +60,7 @@ Le [guide API](docs/api.md) décrit les requêtes et réponses des projets, comp
 ## Organisation du code
 
 ```text
+backend/           API de réalisation, outils pour agents et exemples
 src/pages/         Pages et routes
 src/components/    Composants partagés, canevas et éditeurs
 src/content/       Compétences et articles

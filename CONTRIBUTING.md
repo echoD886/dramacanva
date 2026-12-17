@@ -1,8 +1,8 @@
 # Contributing
 
-Use Node.js 22.12+ and Bun 1.3+. Install dependencies with `bun install`.
+Use Node.js 22.12+. For director tools, run `npm ci` and `npm test` inside `backend/`. For frontend changes, use Bun 1.3+ and install dependencies at the repository root with `bun install`.
 
-Before proposing a change, run:
+Run the public audit from the repository root for every change. For frontend changes, also run the type check, tests and build.
 
 ```bash
 bun run typecheck

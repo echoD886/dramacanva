@@ -1,6 +1,6 @@
 # Frontend API integration
 
-This guide describes the contracts used by the frontend. It is not an invitation to call the hosted DramaCanvas backend. Implement these contracts on a service you control, or adapt the client modules to your own API.
+For the standalone 3D preview, AI storyboard and MCP tools, see the [director API](../backend/README.md). The frontend preview uses a separate set of contracts described below. It is not an invitation to call the hosted DramaCanvas backend. Implement these contracts on a service you control, or adapt the client modules to your own API.
 
 The public preview uses `src/demo/transport.ts`. It returns selected read-only fixtures and rejects unsupported actions. `src/services/api/request.ts` is the shared JSON client; `src/demo/install.ts` also isolates direct fetches. External connections are blocked by the Content Security Policy in `index.html`.
 
@@ -81,4 +81,4 @@ List inputs include category, search query, sort, period, cursor, limit and loca
 4. Review direct fetch, upload, streaming and local-runtime paths as well as the shared JSON client.
 5. Update the Content Security Policy and test success, rejection, cancellation and empty states.
 
-The repository has no working backend hidden behind an environment flag. Setting an API URL alone does not complete this integration.
+The standalone director service implements its own /v1 routes. Connecting the frontend to a service requires implementing the frontend contracts above.

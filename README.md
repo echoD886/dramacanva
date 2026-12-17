@@ -2,11 +2,11 @@
 
 # DramaCanvas
 
-**An open-source frontend for AI filmmaking, short dramas and visual storytelling.**
+**Open-source tools for AI storyboarding and 3D shot previews, with a filmmaking workspace to explore.**
 
 This open-source project acknowledges the [LINUX DO community](https://linux.do/).
 
-[Try DramaCanvas](https://dramacanva.com/) · [Run locally](#run-locally) · [API guide](docs/api.md)
+[Director backend](backend/README.md) · [Try DramaCanvas](https://dramacanva.com/) · [Run locally](#run-locally) · [API guide](docs/api.md)
 
 English · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [日本語](README.ja.md)
 
@@ -20,7 +20,7 @@ Scan the QR code with WeChat to join the **dramacanva交流群** discussion grou
 
 DramaCanvas brings story planning, storyboards, an infinite canvas and creative skills into one workspace for AI filmmaking and short dramas.
 
-This repository contains the frontend. Run it locally with sample data, explore the interface and adapt the code. AI generation, accounts, billing and cloud storage require a backend. To use the connected product, visit [dramacanva.com](https://dramacanva.com/).
+The [director backend](backend/README.md) renders a still frame from a 3D scene, turns scripts into shot lists with your model and exposes five tools over MCP. Run it independently with Node.js. The frontend uses sample data. Accounts, billing and cloud storage are available in the [hosted product](https://dramacanva.com/).
 
 ## Features
 
@@ -76,6 +76,7 @@ The [API guide](docs/api.md) describes requests and responses for projects, skil
 ## Code map
 
 ```text
+backend/           Director API, agent tools and examples
 src/pages/         Pages and routes
 src/components/    Shared components, canvas and editors
 src/content/       Skills and articles

@@ -1,0 +1,22 @@
+{
+  "name": "dramacanva-director",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "agent": "node src/agent.js",
+    "mcp": "node src/mcp.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "pngjs": "^7.0.0",
+    "three": "0.185.1",
+    "zod": "^4.1.0"
+  }
+}

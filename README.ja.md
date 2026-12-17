@@ -2,11 +2,11 @@
 
 # DramaCanvas
 
-**AI 映像制作、ショートドラマ、ビジュアルストーリーテリングのためのオープンソース・フロントエンド。**
+**AI で絵コンテを作成し、3D で構図を確認できるオープンソースの映像制作ツール。**
 
 本オープンソースプロジェクトは [LINUX DO コミュニティ](https://linux.do/)への賛同を表明します。
 
-[オンラインで試す](https://dramacanva.com/) · [ローカルで起動する](#ローカルで起動する) · [API ガイド](docs/api.md)
+[演出ツールのバックエンド](backend/README.md) · [オンラインで試す](https://dramacanva.com/) · [ローカルで起動する](#ローカルで起動する) · [API ガイド](docs/api.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · 日本語
 
@@ -20,7 +20,7 @@ WeChat で QR コードを読み取り、**dramacanva交流群** にご参加く
 
 DramaCanvas は、物語づくり、絵コンテ、無限キャンバス、制作スキルを一つにまとめた、AI 映像・ショートドラマ制作のワークスペースです。
 
-このリポジトリではフロントエンドを公開しています。サンプルデータで画面を確認し、コードを変更して独自のサービスに接続できます。AI 生成、アカウント、課金、クラウド保存にはバックエンドが必要です。サービスに接続された製品は [dramacanva.com](https://dramacanva.com/) で利用できます。
+[演出ツールのバックエンド](backend/README.md) は Node.js で単独で動作します。3D シーンを静止画として書き出し、手持ちのモデルで脚本をカットに分割できます。MCP 経由でエージェントから 5 つのツールを呼び出せます。フロントエンドのプレビューにはサンプルデータを使用します。アカウント、課金、クラウド保存は [dramacanva.com](https://dramacanva.com/) で利用できます。
 
 ## 機能
 
@@ -60,6 +60,7 @@ bun run preview
 ## コードの構成
 
 ```text
+backend/           演出用 API、エージェントツール、サンプル
 src/pages/         ページとルート
 src/components/    共通コンポーネント、キャンバス、エディター
 src/content/       スキルと記事

@@ -2,11 +2,11 @@
 
 # DramaCanvas
 
-**面向 AI 影视、短剧与视觉叙事的开源前端。**
+**面向 AI 影视与短剧创作的开源工具，支持剧本分镜和 3D 镜头预演。**
 
 本开源项目认可 [LINUX DO 社区](https://linux.do/)。
 
-[在线体验](https://dramacanva.com/) · [本地运行](#本地运行) · [接口说明](docs/api.md)
+[导演工具后端](backend/README.zh-CN.md) · [在线体验](https://dramacanva.com/) · [本地运行](#本地运行) · [接口说明](docs/api.md)
 
 [English](README.md) · 简体中文 · [Français](README.fr.md) · [日本語](README.ja.md)
 
@@ -20,7 +20,7 @@
 
 DramaCanvas 是面向 AI 影视与短剧创作的工作台，把故事创作、分镜、无限画布和创作技能放在一起。
 
-这个仓库公开前端代码。你可以在本地运行，使用示例数据查看界面，也可以修改代码、接入自己的服务。AI 生成、账号、计费和云端存储需要后端支持。体验已接好服务的产品，请访问 [dramacanva.com](https://dramacanva.com/)。
+[导演工具后端](backend/README.zh-CN.md) 可以单独运行。用示例场景就能在本地渲染一张 3D 预演图，接入自己的模型后可以把剧本拆成分镜表。Agent 可通过 MCP 调用五个工具。前端预览使用示例数据，账号、计费和云端存储等服务可在 [dramacanva.com](https://dramacanva.com/) 体验。
 
 ## 功能
 
@@ -76,6 +76,7 @@ bun run preview
 ## 代码目录
 
 ```text
+backend/           导演接口、Agent 工具与示例
 src/pages/         页面与路由
 src/components/    共享组件、画布与编辑器
 src/content/       技能与文章
