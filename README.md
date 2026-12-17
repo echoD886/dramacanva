@@ -26,7 +26,9 @@ Write a script, edit shots and arrange a static scene in World Engine. Export a 
 
 - **Infinite canvas** — arrange text, images, video and audio, connect nodes and organize shots.
 - **Short-drama workspace** — plan stories, characters and storyboards in a project.
+- **AI storyboards** — turn a script into shots with your own model, then edit each description, line of dialogue and duration.
 - **World Engine** — explore scene composition, camera framing and a shot timeline.
+- **Agent** — ask for a specific change, such as “Hold shot two for five seconds and leave the other shots alone.”
 - **Creative skills** — browse reusable approaches to story development and visual creation.
 - **Video templates** — explore template pages and their input forms.
 - **Asset library** — browse and organize creative material.
@@ -51,11 +53,21 @@ Screenshots are from the online product. The example media and projects shown ar
 
 ### Try a three-shot project
 
-Run `npm start` in the cloned repository with Node.js 22.12+ and npm. First launch downloads dependencies, fetches Bun through npm if needed and builds the web app. Run `npm run verify` in a second terminal.
+With Node.js 22.12+ and npm installed, run the following commands.
+
+```bash
+git clone https://github.com/echoD886/dramacanva.git
+cd dramacanva
+npm start
+```
+
+First launch downloads dependencies, fetches Bun through npm if needed and builds the web app. Run `npm run verify` in a second terminal.
 
 1. Open [the sample](http://127.0.0.1:4317/canvas?directorProject=sample) and edit the descriptions, dialogue or timing. Each visit creates a new copy.
 2. To use your own script, enter it in the storyboard node and select **Generate storyboard**. Blank lines separate shots by default, up to 24. After you [configure a model](backend/README.md) and restart, the same button sends the script to that provider.
 3. Open the shot number menu and choose **Create previs**. Adjust the set and camera in World Engine. Return to [your project list](http://127.0.0.1:4317/canvas) to reopen a draft or export a ZIP. Drafts stay in this browser. Export before switching devices.
+
+The three shots in *Last Train* show two people on a platform, the speaker and a suitcase at their feet. Extract the exported ZIP and open `storyboard.html` to view or print the illustrated storyboard.
 
 You can also ask a coding assistant to follow [AGENTS.md](AGENTS.md), start the app, verify it and share the editable example and project list links.
 

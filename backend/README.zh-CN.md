@@ -4,8 +4,6 @@
 
 用一份场景文件摆放人物和道具，指定机位，导出一张 3D 预演图。接入语言模型后，还能把剧本拆成带景别、时长和对白的分镜表。
 
-![用示例场景渲染的地铁站台双人镜头](examples/platform.png)
-
 ## 交给 AI 部署
 
 请能执行命令的 AI 按[部署说明](../AGENTS.md)操作。在仓库根目录运行 `npm start`，打开[三镜头示例](http://127.0.0.1:4317/canvas?directorProject=sample)。如果只需接口，在 `backend/` 中运行 `npm start` 即可。两种方式都能打开[预演图](http://127.0.0.1:4317/preview.png)，并在同一目录另开终端执行 `npm run verify`。验证不会调用外部模型。
@@ -34,7 +32,7 @@ npm ci
 node src/agent.js scene_preview examples/scene.json > preview.png
 ```
 
-打开 `preview.png` 就能看到上图。复制一份场景文件，把相机的垂直视场角 `fov` 从 32 改为 22，再渲染一次，看看取景范围有什么变化。每次输出一张 960 × 540 的静态 PNG。
+打开 `preview.png` 查看站台上的双人镜头。复制一份场景文件，把相机的垂直视场角 `fov` 从 32 改为 22，再渲染一次，看看取景范围有什么变化。每次输出一张 960 × 540 的静态 PNG。
 
 场景包含标题、相机和最多 48 个物体。相机用 `position` 和 `target` 指定机位和朝向。坐标按 X、Y、Z 排列，Y 轴向上。每个物体需要唯一的 `id`、类型 `kind`、底部中心坐标 `position` 和十六进制颜色 `color`。可选的 `yaw` 表示水平旋转角度，`size` 指定三个方向的缩放比例。支持人物、长椅、桌子、方块和球体。
 

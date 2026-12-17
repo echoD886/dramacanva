@@ -4,8 +4,6 @@
 
 Frame a shot in 3D, turn a script into a shot list, or let an MCP client call the same tools. The local renderer needs Node.js 22.12+ and runs on the CPU. No browser, model key or account is needed for the example.
 
-![Two travelers on a station platform, rendered from the example scene](examples/platform.png)
-
 ## Start with a coding assistant
 
 Ask your assistant to follow [AGENTS.md](../AGENTS.md). Run `npm start` at the repository root to open [the three-shot example](http://127.0.0.1:4317/canvas?directorProject=sample). For API access alone, run it inside `backend/`. Both serve [the preview](http://127.0.0.1:4317/preview.png). Run `npm run verify` in a second terminal in the same directory. Verification makes no model calls.
