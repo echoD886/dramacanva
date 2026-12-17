@@ -1,9 +1,23 @@
 import { z } from 'zod';
 import { scene, edit, updateScene } from './director.js';
 import { render } from './render.js';
-import { storyInput, storyboard, board } from './storyboard.js';
+import { storyInput, storyboard, board, revision, reviseBoard } from './storyboard.js';
+
+import { presetInput, stagePreset } from './presets.js';
 
 export const tools = {
+  scene_preset: {
+    description:
+      'Load a static World Engine set with a fixed camera. Edit the returned objects to stage your shot.',
+    schema: presetInput,
+    run: stagePreset,
+  },
+  storyboard_edit: {
+    description:
+      'Revise a single field on selected shots, numbered from one. Supply one replacement value per shot and a reason.',
+    schema: revision,
+    run: reviseBoard,
+  },
   scene_create: {
     description:
       'Create a static scene from explicit coordinates. Object origins are at the base, Y is up, yaw and vertical FOV use degrees.',

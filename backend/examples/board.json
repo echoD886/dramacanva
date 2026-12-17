@@ -1,0 +1,8 @@
+{
+  "title": "Last train",
+  "shots": [
+    {"description":"Lin sets a suitcase by the yellow line.","framing":"wide","durationSeconds":4,"dialogue":""},
+    {"description":"Bo holds out the ticket.","framing":"medium","durationSeconds":3,"dialogue":"The last train leaves in three minutes."},
+    {"description":"The station clock ticks forward.","framing":"detail","durationSeconds":2,"dialogue":""}
+  ]
+}

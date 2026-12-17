@@ -9,6 +9,8 @@
     "recharts@3.9.2": "patches/recharts@3.9.2.patch"
   },
   "scripts": {
+    "start": "node backend/start.js",
+    "verify": "node backend/verify.js",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

@@ -64,3 +64,36 @@ export async function storyboard(input, config = process.env) {
     );
   }
 }
+
+// Adapt the director agent's targeted revision rule to the public shot schema.
+// Shot numbers start at one. A revision can touch only the requested field.
+export const revision = z
+  .strictObject({
+    board,
+    shots: z.array(z.number().int().positive()).min(1).max(24),
+    reason: z
+      .string()
+      .trim()
+      .min(1)
+      .refine((value) => Buffer.byteLength(value) <= 1200),
+    field: z.enum(['description', 'framing', 'durationSeconds', 'dialogue']),
+    values: z
+      .array(z.union([z.string(), z.number()]))
+      .min(1)
+      .max(24),
+  })
+  .refine(
+    ({ shots, board, values }) =>
+      shots.length === values.length &&
+      new Set(shots).size === shots.length &&
+      shots.every((n) => n <= board.shots.length),
+    'Use unique, in-range shot numbers and one value per shot',
+  );
+
+export function reviseBoard(input) {
+  const { board: previous, shots, field, values } = revision.parse(input);
+  const next = previous.shots.slice();
+  for (const [index, n] of shots.entries())
+    next[n - 1] = { ...next[n - 1], [field]: values[index] };
+  return board.parse({ ...previous, shots: next });
+}

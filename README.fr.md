@@ -20,7 +20,7 @@ Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**.
 
 DramaCanvas réunit la préparation d’histoires, les storyboards, un canevas infini et des compétences créatives pour les films et les séries courtes avec l’IA.
 
-Le [backend de réalisation](backend/README.md) fonctionne de façon autonome avec Node.js. Il rend une image fixe à partir d’une scène 3D, découpe un scénario en plans avec votre modèle et propose cinq outils via MCP. Le frontend utilise des données d’exemple. Les comptes, la facturation et le stockage cloud sont disponibles sur [dramacanva.com](https://dramacanva.com/).
+Le [backend de réalisation](backend/README.md) fonctionne de façon autonome avec Node.js. Il rend une image fixe à partir d’une scène 3D, découpe un scénario en plans avec votre modèle et propose sept outils via MCP. Le frontend utilise des données d’exemple. Les comptes, la facturation et le stockage cloud sont disponibles sur [dramacanva.com](https://dramacanva.com/).
 
 ## Fonctionnalités
 
@@ -32,6 +32,14 @@ Le [backend de réalisation](backend/README.md) fonctionne de façon autonome av
 - **Bibliothèque de médias** : parcourez et organisez les ressources créatives.
 
 ## Démarrage rapide
+
+### Lancer les outils de réalisation
+
+Avec Node.js 22.12+ et npm, exécutez `npm start` à la racine du dépôt cloné. Le premier démarrage installe les dépendances du backend. Ouvrez [le rendu PNG](http://127.0.0.1:4317/) et exécutez `npm run verify` dans un autre terminal. Le rendu et la modification des plans fonctionnent sans clé de modèle.
+
+Vous pouvez aussi demander à votre assistant de suivre [AGENTS.md](AGENTS.md) pour lancer et vérifier le service. Consultez le [guide du backend](backend/README.md) pour configurer le modèle et MCP.
+
+### Explorer le frontend de démonstration
 
 Installez Node.js 22.12+ et Bun 1.3+, puis lancez :
 

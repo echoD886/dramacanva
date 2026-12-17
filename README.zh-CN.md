@@ -20,7 +20,7 @@
 
 DramaCanvas 是面向 AI 影视与短剧创作的工作台，把故事创作、分镜、无限画布和创作技能放在一起。
 
-[导演工具后端](backend/README.zh-CN.md) 可以单独运行。用示例场景就能在本地渲染一张 3D 预演图，接入自己的模型后可以把剧本拆成分镜表。Agent 可通过 MCP 调用五个工具。前端预览使用示例数据，账号、计费和云端存储等服务可在 [dramacanva.com](https://dramacanva.com/) 体验。
+[导演工具后端](backend/README.zh-CN.md) 可以单独运行。用示例场景就能在本地渲染一张 3D 预演图，接入自己的模型后可以把剧本拆成分镜表。Agent 可通过 MCP 调用七个工具。前端预览使用示例数据，账号、计费和云端存储等服务可在 [dramacanva.com](https://dramacanva.com/) 体验。
 
 ## 功能
 
@@ -48,6 +48,14 @@ DramaCanvas 是面向 AI 影视与短剧创作的工作台，把故事创作、�
 ![素材库](docs/assets/screenshots/zh-CN/assets.png)
 
 ## 本地运行
+
+### 启动导演工具
+
+安装 Node.js 22.12+ 和 npm 后，在克隆的仓库根目录运行 `npm start`。首次启动会自动安装后端依赖。打开[实时渲染的预演图](http://127.0.0.1:4317/)，再开一个终端运行 `npm run verify`。渲染图片和修改已有分镜无需模型密钥。
+
+也可以把仓库链接交给能执行命令的 AI，告诉它“按 [AGENTS.md](AGENTS.md) 在本机启动导演工具，完成验证后给我看第一张预演图”。接入模型和 MCP 的方法见[后端指南](backend/README.zh-CN.md)。
+
+### 单独查看前端演示
 
 安装 Node.js 22.12+ 和 Bun 1.3+，然后执行：
 

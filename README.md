@@ -20,7 +20,7 @@ Scan the QR code with WeChat to join the **dramacanva交流群** discussion grou
 
 DramaCanvas brings story planning, storyboards, an infinite canvas and creative skills into one workspace for AI filmmaking and short dramas.
 
-The [director backend](backend/README.md) renders a still frame from a 3D scene, turns scripts into shot lists with your model and exposes five tools over MCP. Run it independently with Node.js. The frontend uses sample data. Accounts, billing and cloud storage are available in the [hosted product](https://dramacanva.com/).
+The [director backend](backend/README.md) renders a still frame from a 3D scene, turns scripts into shot lists with your model and exposes seven tools over MCP. Run it independently with Node.js. The frontend uses sample data. Accounts, billing and cloud storage are available in the [hosted product](https://dramacanva.com/).
 
 ## Features
 
@@ -48,6 +48,14 @@ Screenshots are from the online product. The example media and projects shown ar
 ![Asset library](docs/assets/screenshots/en/assets.png)
 
 ## Run locally
+
+### Run the director tools
+
+With Node.js 22.12+ and npm, run `npm start` in the cloned repository. The first launch installs the backend dependencies. Open [the live PNG preview](http://127.0.0.1:4317/) and run `npm run verify` in another terminal. Rendering and local shot edits need no model key.
+
+If you're using a coding assistant, ask it to follow [AGENTS.md](AGENTS.md), start the director service, verify it and show you the first frame. The [backend guide](backend/README.md) covers model setup and MCP.
+
+### Explore the separate frontend preview
 
 Install Node.js 22.12+ and Bun 1.3+, then run:
 

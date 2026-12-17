@@ -6,6 +6,10 @@
 
 ![用示例场景渲染的地铁站台双人镜头](examples/platform.png)
 
+## 交给 AI 部署
+
+可以让能操作终端的 AI 按[部署说明](../AGENTS.md)运行。仓库根目录和 `backend/` 目录都支持 `npm start`，首次启动会自动安装依赖。打开 [http://127.0.0.1:4317/](http://127.0.0.1:4317/) 可查看实时渲染的 PNG。在另一个终端执行 `npm run verify` 可验证渲染、分镜修改和 MCP，无需调用模型。
+
 ## 在本地试拍第一个镜头
 
 安装 Node.js 22.12 或更高版本，在仓库根目录执行以下命令。预演用 CPU 渲染，无需账号、模型密钥或浏览器。
@@ -32,6 +36,10 @@ node src/agent.js storyboard_read shots.json
 ```
 
 命令中的 4 表示生成四个镜头，可选 1 到 24。第二条命令在本地检查分镜表并合计时长。分镜表用于规划镜头，3D 场景中的角色位置和机位由你指定。
+
+### 只修改指定镜头
+
+把[示例分镜表](examples/board.json)作为 `board` 传给 `storyboard_edit`。例如传入 `"shots":[2],"field":"durationSeconds","values":[5],"reason":"留足看清车票的时间"`，即可将第二个镜头改为 5 秒，其他镜头和字段保持原样。镜号从 1 开始。
 
 ## 让 Agent 调用工具
 
@@ -69,10 +77,12 @@ curl -fsS -H 'Content-Type: application/json' --data-binary @examples/plan.json 
 
 | POST 接口 | 输入 | 输出 |
 | --- | --- | --- |
+| `/v1/scene_preset` | `{"location":"office"}`，也支持 `living`、`bedroom` 和 `subwayPlatform` | 世界引擎的简化静态布景 |
 | `/v1/scene_create` | [场景对象](examples/scene.json) | 校验后的场景 |
 | `/v1/scene_edit` | `scene` 和可选的 `camera`、`put`（按 ID 新增或替换完整物体）、`remove`（ID 列表） | 更新后的场景 |
 | `/v1/scene_preview` | `scene` | PNG 图片 |
 | `/v1/storyboard_generate` | `{"script":"电话响了。","count":1}` | 分镜表 |
+| `/v1/storyboard_edit` | `board`、`shots`、`field`、`values` 和 `reason` | 修改后的分镜表 |
 | `/v1/storyboard_read` | 分镜表 | 附总时长的分镜表 |
 | `/v1/plan` | [工具调用列表](examples/plan.json) | 最后一步的结果 |
 

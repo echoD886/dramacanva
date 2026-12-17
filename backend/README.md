@@ -6,6 +6,10 @@ Frame a shot in 3D, turn a script into a shot list, or let an MCP client call th
 
 ![Two travelers on a station platform, rendered from the example scene](examples/platform.png)
 
+## Start with a coding assistant
+
+Ask your assistant to follow [AGENTS.md](../AGENTS.md). Run `npm start` from the checkout root or inside `backend/`. The first launch installs the locked dependencies. Open [the live PNG](http://127.0.0.1:4317/) and run `npm run verify` in another terminal to check the renderer, shot edits and MCP without contacting a provider.
+
 ## Render a frame
 
 From the repository root, run
@@ -32,6 +36,10 @@ node src/agent.js storyboard_read shots.json
 ```
 
 The URL above assumes a model server already running on port 1234. Replace both values with your own. The result contains a title and 1–24 shots with a description, framing, duration in seconds and dialogue. Reading the list calculates total duration locally. You choose the 3D objects and camera separately.
+
+### Revise selected shots
+
+Pass the [sample shot list](examples/board.json) as `board` to `storyboard_edit`. Add `"shots":[2],"field":"durationSeconds","values":[5],"reason":"Hold on the ticket"` to change only the second shot's duration to five seconds. Shot numbers start at one.
 
 ## Run tools with an agent
 
@@ -67,10 +75,12 @@ curl -fsS -H 'Content-Type: application/json' --data-binary @examples/plan.json 
 
 | POST route | JSON body | Result |
 | --- | --- | --- |
+| `/v1/scene_preset` | `{"location":"office"}`, also accepts `living`, `bedroom` or `subwayPlatform` | Simplified static World Engine set |
 | `/v1/scene_create` | [Scene](examples/scene.json) | Validated scene |
 | `/v1/scene_edit` | Scene under `scene`, optional `camera`, `put` (complete objects by ID) and `remove` (IDs) | Revised scene |
 | `/v1/scene_preview` | Scene under `scene` | PNG |
 | `/v1/storyboard_generate` | `{"script":"A phone rings.","count":1}` | Shot list |
+| `/v1/storyboard_edit` | `board`, `shots`, `field`, `values` and `reason` | Revised shot list |
 | `/v1/storyboard_read` | Shot list | Shot list with total duration |
 | `/v1/plan` | [Tool calls](examples/plan.json) | Final tool result |
 

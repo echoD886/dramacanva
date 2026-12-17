@@ -139,3 +139,41 @@ test('a floor that extends behind the camera remains visible at the center of th
   const center = 4 * (270 * png.width + 480);
   assert.ok(png.data[center] > png.data[center + 1] * 2);
 });
+
+test('four static layouts render through the agent without a model', async () => {
+  for (const location of ['office', 'living', 'bedroom', 'subwayPlatform']) {
+    const steps = [{ tool: 'scene_preset', input: { location } }, { tool: 'scene_preview' }];
+    const image = PNG.sync.read(await runPlan(steps));
+    assert.equal(image.width, 960);
+    assert.ok(image.data.some((b, i) => i % 4 === 0 && b < 150));
+  }
+});
+
+test('revision changes only selected fields and rejects duplicate or invalid shot numbers', async () => {
+  const board = await fixture('board.json');
+  const input = {
+    board,
+    shots: [1, 3],
+    field: 'durationSeconds',
+    values: [6, 5],
+    reason: 'Hold on the platform and clock.',
+  };
+  const result = await callTool('storyboard_edit', input);
+  assert.deepEqual(result.shots[1], board.shots[1]);
+  assert.equal(result.shots[0].description, board.shots[0].description);
+  assert.equal(board.shots[0].durationSeconds, 4);
+  assert.equal(result.shots[2].durationSeconds, 5);
+  for (const shots of [[1, 1], [0, 1], [1, 4], [1]])
+    await assert.rejects(callTool('storyboard_edit', { ...input, shots }));
+  await assert.rejects(callTool('storyboard_edit', { ...input, values: [5, -1] }));
+  await assert.rejects(callTool('storyboard_edit', { ...input, reason: ' ' }));
+});
+
+test('service root renders the example without a model and health exposes no secrets', async (t) => {
+  const base = await listen(t, directorServer());
+  const res = await fetch(base + '/');
+  assert.equal(res.headers.get('content-type'), 'image/png');
+  assert.equal(PNG.sync.read(Buffer.from(await res.arrayBuffer())).height, 540);
+  const data = await (await fetch(base + '/health')).json();
+  assert.deepEqual(Object.keys(data).sort(), ['modelConfigured', 'tools']);
+});

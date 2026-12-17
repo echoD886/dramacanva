@@ -17,6 +17,7 @@ const prohibited = /(^|\/)(backend|ops|deploy|ecommerce|product-studio|admin)(\/
 const directorFiles = new Set([
     'backend/.gitignore', 'backend/package.json', 'backend/package-lock.json',
     'backend/README.md', 'backend/README.zh-CN.md',
+    'backend/start.js', 'backend/verify.js', 'backend/examples/board.json', 'backend/src/presets.js',
     'backend/examples/plan.json', 'backend/examples/scene.json',
     'backend/examples/script.txt', 'backend/examples/platform.png',
     'backend/src/agent.js', 'backend/src/director.js', 'backend/src/mcp.js',

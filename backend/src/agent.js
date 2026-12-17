@@ -20,6 +20,7 @@ export async function runPlan(value) {
   for (const { tool, input } of plan.parse(value)) {
     if (tool === 'scene_edit' || tool === 'scene_preview')
       result = await callTool(tool, { scene: result, ...input });
+    else if (tool === 'storyboard_edit') result = await callTool(tool, { board: result, ...input });
     else if (tool === 'storyboard_read' && !Object.keys(input).length)
       result = await callTool(tool, result);
     else result = await callTool(tool, input);

@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import sample from '../examples/scene.json' with { type: 'json' };
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ZodError } from 'zod';
@@ -17,7 +18,12 @@ export function directorServer() {
       res.end(png ? value : JSON.stringify(value));
     };
     if (req.method === 'GET' && req.url === '/health')
-      return send(200, { tools: Object.keys(tools) });
+      return send(200, {
+        tools: Object.keys(tools),
+        modelConfigured: Boolean(process.env.DIRECTOR_BASE_URL && process.env.DIRECTOR_MODEL),
+      });
+    if (req.method === 'GET' && req.url === '/')
+      return send(200, await callTool('scene_preview', { scene: sample }));
     const route = req.url.match(/^\/v1\/(\w+)$/)?.[1];
     if (req.method !== 'POST' || (route !== 'plan' && !Object.hasOwn(tools, route)))
       return send(404, { error: 'Unknown route' });
@@ -45,9 +51,16 @@ export function directorServer() {
   });
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+export function startServer() {
   const port = Number(process.env.PORT ?? 4317);
-  directorServer().listen(port, '127.0.0.1', () =>
-    console.log('Director API on http://127.0.0.1:' + port),
-  );
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
+    throw new Error('PORT must be an integer from 1 to 65535');
+  const server = directorServer();
+  server.listen(port, '127.0.0.1', () => {
+    console.log('Live 3D preview: http://127.0.0.1:' + port + '/');
+    console.log('Run npm run verify in another terminal to test the API and MCP tools.');
+  });
+  return server;
 }
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) startServer();
