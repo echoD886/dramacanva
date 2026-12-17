@@ -1,8 +1,9 @@
+import { localDirectorEnabled, localRequest } from "@/demo/director-api";
 import { currentLocaleText } from "@/i18n/current-locale-text";
 import { saveAs } from "file-saver";
 import { trackOnboardingEvent } from "@/services/onboarding-analytics";
 
-import { createZip } from "@/lib/zip";
+import { createZip, readZip } from "@/lib/zip";
 import { getMediaBlob } from "@/services/file-storage";
 import { getImageBlob } from "@/services/image-storage";
 import type { CanvasExportAsset, CanvasExportFile } from "@/types/canvas-export";
@@ -50,6 +51,23 @@ export async function exportCanvasProjects(projects: CanvasProject[], fileName =
             return { project, files, drawingDocuments };
         }),
     );
+
+    if (localDirectorEnabled()) {
+        for (const project of projects) {
+            try {
+                const { portableProject } = await import("@/demo/director-project");
+                const draft = portableProject(project);
+                if (!draft) continue;
+                const archive = await localRequest("/v1/project_export", draft);
+                for (const [name, data] of await readZip(await archive.blob())) {
+                    zipFiles.push({ name: `director/${project.id}/${name}`, data });
+                }
+            } catch (error) {
+                // Always let the original workspace backup finish, even for unsupported scenes.
+                console.warn("Could not include static previews in this workspace archive", error);
+            }
+        }
+    }
 
     const data: CanvasExportFile = { app: "infinite-canvas", version: 4, exportedAt: new Date().toISOString(), projects: exportedProjects };
     const zip = await createZip([{ name: "projects.json", data: JSON.stringify(data, null, 2) }, ...zipFiles]);

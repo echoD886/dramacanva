@@ -8,7 +8,21 @@ Frame a shot in 3D, turn a script into a shot list, or let an MCP client call th
 
 ## Start with a coding assistant
 
-Ask your assistant to follow [AGENTS.md](../AGENTS.md). Run `npm start` from the checkout root or inside `backend/`. The first launch installs the locked dependencies. Open [the live PNG](http://127.0.0.1:4317/) and run `npm run verify` in another terminal to check the renderer, shot edits and MCP without contacting a provider.
+Ask your assistant to follow [AGENTS.md](../AGENTS.md). Run `npm start` at the repository root to open [the three-shot example](http://127.0.0.1:4317/canvas?directorProject=sample). For API access alone, run it inside `backend/`. Both serve [the preview](http://127.0.0.1:4317/preview.png). Run `npm run verify` in a second terminal in the same directory. Verification makes no model calls.
+
+## Save and exchange projects
+
+Run these commands in `backend/` to split a script at blank lines, save a copy and export a ZIP. Use 1 to 24 paragraphs of up to 1,200 characters each.
+
+```sh
+node src/agent.js project_from_text examples/script.txt subwayPlatform > draft.json
+node src/agent.js project_save draft.json
+node src/agent.js project_export draft.json > storyboard.zip
+```
+
+Put the returned ID in `http://127.0.0.1:4317/canvas?directorProject=<id>` or import the ZIP from the project list. The browser saves an independent copy. Agent saves go to `~/.dramacanva/projects` by default. Set `DIRECTOR_DATA_DIR` to change that folder.
+
+Extract the ZIP and open `storyboard.html` to view or print the shots. A browser export keeps the original workspace and includes a portable project, shot list and PNGs for staged rows under `director/<project-id>/`. Still frames approximate complex models with boxes and use only basic shapes, actors, yaw and camera framing. The workspace backup still exports if rendering fails or a project exceeds the API limits.
 
 ## Render a frame
 
@@ -66,7 +80,7 @@ Try asking the client to create a scene with a bench at the origin, a camera at 
 
 ## Local HTTP API
 
-Run `npm start` inside `backend/`. The service listens on 127.0.0.1, defaults to port 4317 and keeps no project state. It accepts local JSON clients without a browser Origin header. Keep it on loopback. The frontend preview uses its own sample data.
+Run `npm start` inside `backend/` for the loopback API on port 4317. JSON requests are limited to 2 MiB. Only the root launcher also accepts same-origin browser requests.
 
 ```sh
 curl -fsS http://127.0.0.1:4317/health
@@ -82,6 +96,13 @@ curl -fsS -H 'Content-Type: application/json' --data-binary @examples/plan.json 
 | `/v1/storyboard_generate` | `{"script":"A phone rings.","count":1}` | Shot list |
 | `/v1/storyboard_edit` | `board`, `shots`, `field`, `values` and `reason` | Revised shot list |
 | `/v1/storyboard_read` | Shot list | Shot list with total duration |
+| `/v1/project_from_text` | `title`, `script`, optional `location` | Draft split by paragraph |
+| `/v1/project_create` | `board`, `scene`, optional `script` | Draft with an independent set for each shot |
+| `/v1/project_save` | `project`, optional `id` for updates | Saved record |
+| `/v1/project_list` | `{}` | Local project summaries |
+| `/v1/project_open` | `id` | Saved record |
+| `/v1/project_validate` | Project object | Validated project |
+| `/v1/project_export` | Project object | ZIP |
 | `/v1/plan` | [Tool calls](examples/plan.json) | Final tool result |
 
 Run `npm test` to check scene editing, rendering, tool execution, HTTP and MCP. The provider test uses a local fixture.

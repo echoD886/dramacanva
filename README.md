@@ -20,13 +20,13 @@ Scan the QR code with WeChat to join the **dramacanva交流群** discussion grou
 
 DramaCanvas brings story planning, storyboards, an infinite canvas and creative skills into one workspace for AI filmmaking and short dramas.
 
-The [director backend](backend/README.md) renders a still frame from a 3D scene, turns scripts into shot lists with your model and exposes seven tools over MCP. Run it independently with Node.js. The frontend uses sample data. Accounts, billing and cloud storage are available in the [hosted product](https://dramacanva.com/).
+Write a script, edit shots and arrange a static scene in World Engine. Export a ZIP with rendered frames or let an agent work on projects through [12 MCP tools](backend/README.md). Accounts, cloud storage and AI image and video generation are available in the [hosted product](https://dramacanva.com/).
 
 ## Features
 
 - **Infinite canvas** — arrange text, images, video and audio, connect nodes and organize shots.
 - **Short-drama workspace** — plan stories, characters and storyboards in a project.
-- **3D director workspace** — explore scene composition, camera framing and a shot timeline.
+- **World Engine** — explore scene composition, camera framing and a shot timeline.
 - **Creative skills** — browse reusable approaches to story development and visual creation.
 - **Video templates** — explore template pages and their input forms.
 - **Asset library** — browse and organize creative material.
@@ -49,11 +49,15 @@ Screenshots are from the online product. The example media and projects shown ar
 
 ## Run locally
 
-### Run the director tools
+### Try a three-shot project
 
-With Node.js 22.12+ and npm, run `npm start` in the cloned repository. The first launch installs the backend dependencies. Open [the live PNG preview](http://127.0.0.1:4317/) and run `npm run verify` in another terminal. Rendering and local shot edits need no model key.
+Run `npm start` in the cloned repository with Node.js 22.12+ and npm. First launch downloads dependencies, fetches Bun through npm if needed and builds the web app. Run `npm run verify` in a second terminal.
 
-If you're using a coding assistant, ask it to follow [AGENTS.md](AGENTS.md), start the director service, verify it and show you the first frame. The [backend guide](backend/README.md) covers model setup and MCP.
+1. Open [the sample](http://127.0.0.1:4317/canvas?directorProject=sample) and edit the descriptions, dialogue or timing. Each visit creates a new copy.
+2. To use your own script, enter it in the storyboard node and select **Generate storyboard**. Blank lines separate shots by default, up to 24. After you [configure a model](backend/README.md) and restart, the same button sends the script to that provider.
+3. Open the shot number menu and choose **Create previs**. Adjust the set and camera in World Engine. Return to [your project list](http://127.0.0.1:4317/canvas) to reopen a draft or export a ZIP. Drafts stay in this browser. Export before switching devices.
+
+You can also ask a coding assistant to follow [AGENTS.md](AGENTS.md), start the app, verify it and share the editable example and project list links.
 
 ### Explore the separate frontend preview
 

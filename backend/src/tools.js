@@ -3,9 +3,11 @@ import { scene, edit, updateScene } from './director.js';
 import { render } from './render.js';
 import { storyInput, storyboard, board, revision, reviseBoard } from './storyboard.js';
 
+import { projectTools } from './project-tools.js';
 import { presetInput, stagePreset } from './presets.js';
 
 export const tools = {
+  ...projectTools(),
   scene_preset: {
     description:
       'Load a static World Engine set with a fixed camera. Edit the returned objects to stage your shot.',

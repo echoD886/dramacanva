@@ -8,7 +8,21 @@
 
 ## 交给 AI 部署
 
-可以让能操作终端的 AI 按[部署说明](../AGENTS.md)运行。仓库根目录和 `backend/` 目录都支持 `npm start`，首次启动会自动安装依赖。打开 [http://127.0.0.1:4317/](http://127.0.0.1:4317/) 可查看实时渲染的 PNG。在另一个终端执行 `npm run verify` 可验证渲染、分镜修改和 MCP，无需调用模型。
+请能执行命令的 AI 按[部署说明](../AGENTS.md)操作。在仓库根目录运行 `npm start`，打开[三镜头示例](http://127.0.0.1:4317/canvas?directorProject=sample)。如果只需接口，在 `backend/` 中运行 `npm start` 即可。两种方式都能打开[预演图](http://127.0.0.1:4317/preview.png)，并在同一目录另开终端执行 `npm run verify`。验证不会调用外部模型。
+
+## 保存和交换项目
+
+在 `backend/` 目录运行以下命令。第一条按空行把文本拆成镜头，每段最多 1,200 字符，共 1 至 24 镜。第二条存一份副本，第三条导出可分享的 ZIP。
+
+```sh
+node src/agent.js project_from_text examples/script.txt subwayPlatform > draft.json
+node src/agent.js project_save draft.json
+node src/agent.js project_export draft.json > storyboard.zip
+```
+
+把保存结果中的 `id` 填到 `http://127.0.0.1:4317/canvas?directorProject=<id>`，或在项目列表中导入 ZIP。网页在当前浏览器保存一份副本。Agent 通过 `project_save` 写入本机的 `~/.dramacanva/projects`，也可用 `DIRECTOR_DATA_DIR` 指定目录。两端不会自动互相覆盖。
+
+解压即可打开 `storyboard.html` 查看、打印分镜。网页导出的 ZIP 保留完整工作区，已布景的分镜会在 `director/<项目 ID>/` 下附带精简项目、分镜表和 PNG。静帧只表现基础几何、人物、水平朝向和机位。复杂模型用方块近似。项目超出接口限制或渲染失败时，仍会导出原工作区。
 
 ## 在本地试拍第一个镜头
 
@@ -73,7 +87,7 @@ curl -fsS http://127.0.0.1:4317/health
 curl -fsS -H 'Content-Type: application/json' --data-binary @examples/plan.json http://127.0.0.1:4317/v1/plan -o preview.png
 ```
 
-服务只监听本机地址，默认端口为 4317，接受不带浏览器 Origin 头的 JSON 请求。请在本机使用。每次请求都需要传入场景或剧本，服务不保存项目。仓库原有的前端预览继续使用示例数据。
+服务只监听本机回环地址，默认端口 4317。JSON 请求上限为 2 MiB。只有从仓库根目录启动的服务接受来自同源网页的请求。
 
 | POST 接口 | 输入 | 输出 |
 | --- | --- | --- |
@@ -84,6 +98,13 @@ curl -fsS -H 'Content-Type: application/json' --data-binary @examples/plan.json 
 | `/v1/storyboard_generate` | `{"script":"电话响了。","count":1}` | 分镜表 |
 | `/v1/storyboard_edit` | `board`、`shots`、`field`、`values` 和 `reason` | 修改后的分镜表 |
 | `/v1/storyboard_read` | 分镜表 | 附总时长的分镜表 |
+| `/v1/project_from_text` | `title`、`script` 和可选的 `location` | 按段落分镜的草稿 |
+| `/v1/project_create` | `board`、`scene` 和可选的 `script` | 每镜有独立布景的草稿 |
+| `/v1/project_save` | `project`，更新时带上 `id` | 保存记录 |
+| `/v1/project_list` | `{}` | 本机已保存的项目摘要 |
+| `/v1/project_open` | `id` | 保存记录 |
+| `/v1/project_validate` | 项目对象 | 校验后的项目 |
+| `/v1/project_export` | 项目对象 | ZIP |
 | `/v1/plan` | [工具调用列表](examples/plan.json) | 最后一步的结果 |
 
 运行 `npm test` 可验证场景编辑、渲染、工具调用、HTTP 和 MCP。模型接口测试使用本地模拟服务。

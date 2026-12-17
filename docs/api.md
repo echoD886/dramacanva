@@ -1,6 +1,10 @@
 # Frontend API integration
 
-For the standalone 3D preview, AI storyboard and MCP tools, see the [director API](../backend/README.md). The frontend preview uses a separate set of contracts described below. It is not an invitation to call the hosted DramaCanvas backend. Implement these contracts on a service you control, or adapt the client modules to your own API.
+Run `npm start` at the repository root for the [local director API](../backend/README.md) and workspace. The browser uses `/health`, `/sample.json` and `/v1/` on the same origin. These endpoints return JSON directly, PNG or ZIP. [The browser adapter](../src/demo/director-api.ts) chooses paragraph splitting or the configured model. The server keeps the model credentials.
+
+## Other frontend services
+
+The contracts below describe the separate `/api/` routes for hosted features. They use sample data in this checkout. Implement them on a service you control if needed.
 
 The public preview uses `src/demo/transport.ts`. It returns selected read-only fixtures and rejects unsupported actions. `src/services/api/request.ts` is the shared JSON client; `src/demo/install.ts` also isolates direct fetches. External connections are blocked by the Content Security Policy in `index.html`.
 

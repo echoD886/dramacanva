@@ -20,7 +20,7 @@ Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**.
 
 DramaCanvas réunit la préparation d’histoires, les storyboards, un canevas infini et des compétences créatives pour les films et les séries courtes avec l’IA.
 
-Le [backend de réalisation](backend/README.md) fonctionne de façon autonome avec Node.js. Il rend une image fixe à partir d’une scène 3D, découpe un scénario en plans avec votre modèle et propose sept outils via MCP. Le frontend utilise des données d’exemple. Les comptes, la facturation et le stockage cloud sont disponibles sur [dramacanva.com](https://dramacanva.com/).
+Dans le navigateur, écrivez un scénario, modifiez les plans et composez une scène fixe dans World Engine. Exportez les images ou confiez le projet à un agent via [12 outils MCP](backend/README.md). Les comptes, le stockage cloud et la génération d’images et de vidéos sont disponibles sur [dramacanva.com](https://dramacanva.com/).
 
 ## Fonctionnalités
 
@@ -33,11 +33,13 @@ Le [backend de réalisation](backend/README.md) fonctionne de façon autonome av
 
 ## Démarrage rapide
 
-### Lancer les outils de réalisation
+### Essayer un projet de trois plans
 
-Avec Node.js 22.12+ et npm, exécutez `npm start` à la racine du dépôt cloné. Le premier démarrage installe les dépendances du backend. Ouvrez [le rendu PNG](http://127.0.0.1:4317/) et exécutez `npm run verify` dans un autre terminal. Le rendu et la modification des plans fonctionnent sans clé de modèle.
+Avec Node.js 22.12+ et npm, lancez `npm start` à la racine du dépôt cloné. Le premier démarrage télécharge les dépendances, récupère Bun via npm si nécessaire et compile le site. Lancez `npm run verify` dans un autre terminal.
 
-Vous pouvez aussi demander à votre assistant de suivre [AGENTS.md](AGENTS.md) pour lancer et vérifier le service. Consultez le [guide du backend](backend/README.md) pour configurer le modèle et MCP.
+Ouvrez [l’exemple](http://127.0.0.1:4317/canvas?directorProject=sample) pour en créer une copie. Dans le storyboard, séparez les plans par une ligne vide (24 au maximum). Après [configuration du modèle](backend/README.md) et redémarrage, le bouton de génération envoie le scénario à votre fournisseur. Dans le menu du numéro de plan, créez un aperçu et réglez la caméra dans World Engine. Retrouvez vos brouillons dans [la liste des projets](http://127.0.0.1:4317/canvas) du même navigateur ou exportez un ZIP.
+
+Vous pouvez demander à un assistant de suivre [AGENTS.md](AGENTS.md), de lancer et vérifier le projet, puis de vous donner le lien de l’exemple.
 
 ### Explorer le frontend de démonstration
 

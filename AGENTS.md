@@ -1,17 +1,14 @@
-# Running DramaCanvas for a user
+# Run DramaCanvas locally
 
-The working director tools are in `backend/`. The separate frontend at the repository root displays sample data. Start the director service for local scene rendering, shot lists or MCP. Start the frontend only if the user wants to explore the web interface.
+When asked to deploy this repository for a user, start the browser workspace and director API together.
 
-## Local deployment
+1. Use Node.js 22.12+ and npm. From the checkout root run `npm start`. First launch installs locked dependencies and builds the workspace. It needs registry access or a populated cache. If Bun is missing, the launcher uses npm to fetch the pinned version. Skip a separate root `npm install`.
+2. Keep the process running. In a second terminal at the root run `npm run verify`. Use the same free `PORT` for both commands if 4317 is busy. The service listens on loopback. Use private local port forwarding for remote machines.
+3. Give the user the printed example link, normally [the three-shot project](http://127.0.0.1:4317/canvas?directorProject=sample), and [the project list](http://127.0.0.1:4317/canvas). Opening the example creates an editable copy. Reopen saved edits from the list in the same browser and origin. Verification checks HTTP, ZIP, rendering and MCP. Report separately whether you exercised the browser and a model.
+4. For API-only use, run `npm start` from `backend/`. For MCP, use Node with the absolute path to `backend/src/mcp.js` after backend installation. The stdio server works independently of HTTP.
 
-1. Check for Node.js 22.12+ and npm. From the checkout root run `npm start`. First launch installs the locked dependencies in `backend/` and needs npm registry access or a populated cache. No root install or Bun is needed for the director service.
-2. Keep the process running while the user needs it. In a second terminal at the same root run `npm run verify`. If the default port is occupied, use the same free `PORT` for both commands. The service is intended for loopback use.
-3. Give the user the printed preview URL. It serves a freshly rendered PNG. For a remote checkout use the environment's private port forwarding. Report whether verification passed and whether model settings are present. A configured provider has not necessarily been tested.
-4. To use the tools from an MCP client, launch `node` with the absolute path to `backend/src/mcp.js` as its argument after installing the backend dependencies. No HTTP process is required for stdio. Follow the client's setup instructions and the user's permissions.
+## Working on a project
 
-## Working on a shot
-
-- Use [the example scene](backend/examples/scene.json) or `scene_preset` to start. Pass a scene to `scene_edit` and `scene_preview`. To render a user-authored JSON scene locally, run `node backend/src/agent.js scene_preview <scene.json> > <new-image.png>` with fresh output paths.
-- For a script the user asks you to break down yourself, follow [the shot list format](backend/examples/board.json) and validate the JSON with `node backend/src/agent.js storyboard_read <board.json>`. This path uses the current assistant and needs no separate model endpoint.
-- `storyboard_generate` sends the script to the configured provider. Use it only when the user wants provider generation. Set `DIRECTOR_BASE_URL`, `DIRECTOR_MODEL` and, if required, `DIRECTOR_API_KEY` in the server environment before starting. Keep credentials out of files, logs and replies.
-- See [the API guide](backend/README.md) for all tools. The local service has no project database. Save outputs to the user's requested location.
+- The script node splits text at blank lines locally by default. For AI storyboards, set `DIRECTOR_BASE_URL`, `DIRECTOR_MODEL` and optional `DIRECTOR_API_KEY` on the server before startup. This sends the submitted script to the selected provider and may incur charges. Only configure a provider the user has requested. Keep credentials out of files, logs and replies.
+- If asked to break down a script yourself, follow [the shot list format](backend/examples/board.json). Use `storyboard_read` to validate it, `scene_preset` for a set, `project_create` to combine them and `project_save` to save a new project. Omit the ID for a new copy. To let the user edit a saved project, send the local URL `/canvas?directorProject=<id>` with the returned ID.
+- Browser edits are saved in browser storage. Agent files live in `~/.dramacanva/projects` or `DIRECTOR_DATA_DIR`. Opening an agent project imports a copy. Use the project list's ZIP export to transfer browser edits. See [the director guide](backend/README.md) for examples and limits.

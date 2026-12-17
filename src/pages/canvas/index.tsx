@@ -1,3 +1,4 @@
+import { localDirectorEnabled, localRequest } from "@/demo/director-api";
 import "@/styles/canvas-list-route.css";
 import { buildModelStarter, isModelStarterKey } from "../showcase/model-starters";
 import { loadMessages } from "@/i18n/messages";
@@ -158,6 +159,21 @@ export default function CanvasPage() {
         },
         [forwardedQuery, navigate, preloadProject],
     );
+    const directorProject = searchParams.get("directorProject");
+    useEffect(() => {
+        if (!localDirectorEnabled() || !directorProject || !hydrated || !sessionHydrated || autoOpenRef.current) return;
+        autoOpenRef.current = true;
+        void (async () => {
+            const { loadDirectorProject } = await import("@/demo/director-project");
+            const id = importProject(await loadDirectorProject(directorProject));
+            await flushCanvasStorePersistence();
+            navigate(`/canvas/${id}`, { replace: true });
+        })().catch((error) => {
+            message.error(error.message);
+            navigate("/canvas", { replace: true });
+        });
+    }, [directorProject, hydrated, importProject, message, navigate, sessionHydrated]);
+
     const createAndEnter = (fresh = false) => {
         if (openingProjectIdRef.current) return;
         const title = currentLocaleText("canvasExtra.library.freeCanvasName", { number: Math.max(projects.length, localProjects.length) + 1 });
@@ -358,6 +374,16 @@ export default function CanvasPage() {
         try {
             const zip = await readZip(file);
             const projectFile = zip.get("projects.json");
+            const portable = zip.get("project.json");
+            if (!projectFile && portable && localDirectorEnabled()) {
+                const { asWorkspace } = await import("@/demo/director-project");
+                const validated = await localRequest("/v1/project_validate", JSON.parse(await portable.text()));
+                const id = importProject(asWorkspace(await validated.json()));
+                await flushCanvasStorePersistence();
+                hideLoading();
+                enterProject(id);
+                return;
+            }
             if (!projectFile) throw new Error(currentLocaleText("canvasExtra.library.missingMetadata"));
             const data = JSON.parse(await projectFile.text()) as CanvasExportFile;
             if (!Array.isArray(data.projects)) throw new Error(currentLocaleText("canvasExtra.library.missingCanvasList"));

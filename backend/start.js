@@ -1,4 +1,4 @@
-// Allow a fresh checkout to start without installing the separate web preview.
+// Install the local API dependencies independently of the web build.
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';

@@ -1,3 +1,4 @@
+import { localDirectorEnabled } from "@/demo/director-api";
 import { useCallback, useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import { App } from "antd";
 import { nanoid } from "nanoid";
@@ -185,7 +186,7 @@ export function useCanvasDirector({
                 const directorShotId = shot.id;
                 setNodes((current) => current.map((item) => (item.id === nodeId ? { ...item, metadata: { ...item.metadata, directorSceneId, directorShotId } } : item)));
                 updateProject(projectId, { directorScenes: upsertDirectorSceneById(currentDirectorScenes(projectId, directorScenes), scene) });
-            } else if (script && row && !script.metadata?.locked && !savedWorldEngineShot(scene, node.metadata?.directorShotId || scene.activeShotId) && !scene.objects.some((object) => object.kind === "actor")) {
+            } else if (!localDirectorEnabled() && script && row && !script.metadata?.locked && !savedWorldEngineShot(scene, node.metadata?.directorShotId || scene.activeShotId) && !scene.objects.some((object) => object.kind === "actor")) {
                 // Retry the failed source derivation, preserving this scene and shot's identity.
                 const repaired = (await import("@/lib/canvas/director/director-storyboard")).deriveDirectorStoryboardShot(script, row, nodesRef.current, [scene], node.metadata?.directorShotId || scene.activeShotId, connectionsRef.current).scene;
                 if (repaired.objects.some((object) => object.kind === "actor")) {
@@ -217,7 +218,6 @@ export function useCanvasDirector({
 
     const createStoryboardPrevis = useCallback(
         async (scriptId: string, rowId: string, sync = false, open = true) => {
-            const { deriveDirectorStoryboardShot } = await import("@/lib/canvas/director/director-storyboard");
             if (projectIdRef.current !== projectId) return;
             const script = nodesRef.current.find((node) => node.id === scriptId);
             const row = script?.metadata?.storyboard?.rows.find((row) => row.id === rowId);
@@ -227,7 +227,20 @@ export function useCanvasDirector({
                 if (open) await openDirectorWorkbench(existing.id);
                 return existing.id;
             }
-            const { scene, shot } = deriveDirectorStoryboardShot(script, row, nodesRef.current, currentDirectorScenes(projectId, directorScenes), sync ? existing?.metadata?.directorShotId : undefined, connectionsRef.current);
+            const current = currentDirectorScenes(projectId, directorScenes).find((item) => item.id === existing?.metadata?.directorSceneId);
+            const result = localDirectorEnabled()
+                ? await import("@/demo/director-project")
+                      .then(({ staticPrevis }) => staticPrevis(script, row, current, existing?.metadata?.directorShotId))
+                      .catch((error) => {
+                          message.error(error.message);
+                          return null;
+                      })
+                : (await import("@/lib/canvas/director/director-storyboard")).deriveDirectorStoryboardShot(
+                      script, row, nodesRef.current, currentDirectorScenes(projectId, directorScenes), sync ? existing?.metadata?.directorShotId : undefined, connectionsRef.current,
+                  );
+            if (!result) return;
+            const { scene, shot } = result;
+            if (projectIdRef.current !== projectId) return;
             const node = existing ? { ...existing } : createCanvasNode(CanvasNodeType.Video, { x: script.position.x + script.width + 80, y: script.position.y + (row.shotNumber - 1) * 360 });
             node.title = shot.name;
             Object.assign(node, directorCardSize(shot.aspectRatio, cardViewport));
@@ -259,7 +272,7 @@ export function useCanvasDirector({
             }
             return node.id;
         },
-        [cardViewport, nodesRef, connectionsRef, directorScenes, projectId, openDirectorWorkbench, setNodes, setConnections, updateProject, setSelectedNodeIds, setDirectorNodeId],
+        [cardViewport, nodesRef, connectionsRef, directorScenes, projectId, openDirectorWorkbench, setNodes, setConnections, updateProject, setSelectedNodeIds, setDirectorNodeId, message],
     );
 
     useEffect(() => {

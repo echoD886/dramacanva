@@ -1,3 +1,4 @@
+import { localDirectorEnabled, splitScript } from "@/demo/director-api";
 import { useCallback, useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import { lastCanvasImageSettings } from "@/lib/canvas/canvas-image-defaults";
 import { App } from "antd";
@@ -128,7 +129,7 @@ export function useCanvasStoryboard({ projectId, projectAspectRatio, addedSkills
             const scriptNode = nodesRef.current.find((node) => node.id === nodeId && node.type === CanvasNodeType.Script);
             if (!scriptNode || !prompt.trim()) return;
             try {
-                if (!(await requireCanvasGenerationAccount(projectId))) return;
+                if (!localDirectorEnabled() && !(await requireCanvasGenerationAccount(projectId))) return;
             } catch (error) {
                 message.error(error instanceof Error ? error.message : t("miscPages.guestPrepareFailed"));
                 return;
@@ -146,6 +147,32 @@ export function useCanvasStoryboard({ projectId, projectAspectRatio, addedSkills
                 const current = nodesRef.current.find((node) => node.id === nodeId);
                 if (getActiveUserScope() !== scope || !current || JSON.stringify(current.metadata?.storyboard?.rows || []) !== originalRows) throw new Error(t("canvasExtra.storyboard.contextChanged"));
             };
+            if (localDirectorEnabled()) {
+                storyboardRequests.current.add(nodeId);
+                const status = (value: typeof NODE_STATUS_LOADING | typeof NODE_STATUS_IDLE | typeof NODE_STATUS_SUCCESS | typeof NODE_STATUS_ERROR) =>
+                    setNodes((current) => current.map((node) => node.id === nodeId
+                        ? { ...node, metadata: { ...node.metadata, composerContent: prompt, status: value, errorDetails: undefined, taskStage: undefined } }
+                        : node));
+                try {
+                    status(NODE_STATUS_LOADING);
+                    const expanded = expandStoryboardTextMentions(prompt, buildNodeMentionReferences(scriptNode, nodesRef.current, connectionsRef.current));
+                    const { scriptRows } = await import("@/demo/director-project");
+                    const rows = scriptRows(await splitScript(scriptNode, expanded, signal));
+                    assertCurrent();
+                    replaceScriptRows(nodeId, rows);
+                    status(NODE_STATUS_SUCCESS);
+                    message.success(t("canvasExtra.storyboard.rowsGenerated", { count: rows.length }));
+                    return true;
+                } catch (error) {
+                    if (!lifetimeSignal.aborted && scope === getActiveUserScope()) {
+                        status(signal.aborted ? NODE_STATUS_IDLE : NODE_STATUS_ERROR);
+                        if (!signal.aborted) message.error(error instanceof Error ? error.message : localizedGenerationError(error, t));
+                    }
+                    return false;
+                } finally {
+                    storyboardRequests.current.delete(nodeId);
+                }
+            }
             let storyboardContext: ReturnType<typeof resolveStoryboardGenerationContext>;
             try {
                 storyboardContext = resolveStoryboardGenerationContext(nodesRef.current);
