@@ -12,7 +12,7 @@
 
 ## コミュニティ
 
-WeChat で QR コードを読み取り、**dramacanva交流群** にご参加ください。この QR コードの有効期限は **2026 年 12 月 7 日**です。
+WeChat で QR コードを読み取り、**dramacanva交流群** にご参加ください。この QR コードの有効期限は **2026 年 12 月 23 日**です。
 
 <img src="docs/assets/wechat-group.png" width="360" alt="dramacanva WeChat 交流グループの QR コード" />
 

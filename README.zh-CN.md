@@ -12,7 +12,7 @@
 
 ## 交流社区
 
-欢迎使用微信扫描二维码，加入 **dramacanva交流群**。本二维码有效期至 **2026 年 12 月 7 日**。
+欢迎使用微信扫描二维码，加入 **dramacanva交流群**。本二维码有效期至 **2026 年 12 月 23 日**。
 
 <img src="docs/assets/wechat-group.png" width="360" alt="dramacanva 微信交流群二维码" />
 

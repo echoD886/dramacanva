@@ -12,7 +12,7 @@ Ce projet open source reconnaît la [communauté LINUX DO](https://linux.do/).
 
 ## Communauté
 
-Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**. Ce code est valable jusqu’au 7 décembre 2026.
+Scannez le code QR avec WeChat pour rejoindre le groupe **dramacanva交流群**. Ce code est valable jusqu’au 23 décembre 2026.
 
 <img src="docs/assets/wechat-group.png" width="360" alt="Code QR WeChat du groupe de discussion dramacanva" />
 

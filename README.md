@@ -12,7 +12,7 @@ English · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [日�
 
 ## Community
 
-Scan the QR code with WeChat to join the **dramacanva交流群** discussion group. This QR code is valid until December 7, 2026.
+Scan the QR code with WeChat to join the **dramacanva交流群** discussion group. This QR code is valid until December 23, 2026.
 
 <img src="docs/assets/wechat-group.png" width="360" alt="WeChat QR code for the dramacanva discussion group" />
 
